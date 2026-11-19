@@ -48,7 +48,7 @@ export const translations = {
             youtube: 'Watch on YouTube',
         },
         banner: {
-            message: '日本語で表示',
+            message: '日本語版もあります',
             button: '日本語で表示',
             dismiss: '閉じる',
         },
