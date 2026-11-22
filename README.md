@@ -53,7 +53,7 @@ nullhodo.com/
 │
 ├── public/                        - Files served as-is
 │   ├── assets/
-│   │   ├── ogp.png                - OGP image for social previews
+│   │   ├── ogp.jpg                - OGP image for social previews
 │   │   └── screenshot.png         - Screenshot used in this README
 │   └── favicon.ico
 │
