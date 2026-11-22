@@ -3,7 +3,7 @@
 Personal portfolio and generative art archive of nullhodo.
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fnullhodo.com&label=nullhodo.com)](https://nullhodo.com/)
-[![Deploy](https://github.com/nullhodo/nullhodo.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/nullhodo/nullhodo.github.io/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/nullhodo/nullhodo.com/actions/workflows/deploy.yml/badge.svg)](https://github.com/nullhodo/nullhodo.com/actions/workflows/deploy.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-11-F69220?logo=pnpm&logoColor=white)](https://pnpm.io/)
