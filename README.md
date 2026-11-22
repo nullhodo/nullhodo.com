@@ -125,7 +125,7 @@ English is the default locale, and Japanese pages live under `/ja/`.
 
 Add an image named `genart-misc-<number>.png` (or `.jpg` / `.jpeg`) to `src/assets/artworks/`. It appears in the gallery automatically, in numerical order. No code changes are needed.
 
-At build time, images are converted to WebP with metadata removed, and displayed cropped to 4:3.
+At build time, images are converted to WebP (400px and 800px wide, served via `srcset`) with metadata removed. They are displayed cropped to 4:3 with CSS `object-fit`.
 
 ### 6-2. Featured Works
 

@@ -247,7 +247,7 @@ const miscImagePaths = Object.entries(miscImages)
             <ul class="artwork-list">
                 <li class="artwork-item">
                     <h2>{t.artworks.rollingMarbleTitle}</h2>
-                    <Image src={rollingMarbleImg} alt={t.artworks.rollingMarbleTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={rollingMarbleImg} alt={t.artworks.rollingMarbleTitle} loading="eager" fetchpriority="high" width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.rollingMarbleDesc.map((line, index) => (
                             <>
@@ -260,7 +260,7 @@ const miscImagePaths = Object.entries(miscImages)
                 </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.shiftingJigsawTitle}</h2>
-                    <Image src={shiftingJigsawImg} alt={t.artworks.shiftingJigsawTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={shiftingJigsawImg} alt={t.artworks.shiftingJigsawTitle} width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.shiftingJigsawDesc.map((line, index) => (
                             <>
@@ -275,7 +275,7 @@ const miscImagePaths = Object.entries(miscImages)
                 </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.gridSnakeTitle}</h2>
-                    <Image src={gridSnakeImg} alt={t.artworks.gridSnakeTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={gridSnakeImg} alt={t.artworks.gridSnakeTitle} width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.gridSnakeDesc.map((line, index) => (
                             <>
@@ -290,7 +290,7 @@ const miscImagePaths = Object.entries(miscImages)
                 </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.goldenRatioTitle}</h2>
-                    <Image src={goldenRatioImg} alt={t.artworks.goldenRatioTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={goldenRatioImg} alt={t.artworks.goldenRatioTitle} width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.goldenRatioDesc.map((line, index) => (
                             <>
@@ -305,7 +305,7 @@ const miscImagePaths = Object.entries(miscImages)
                 </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.badAppleTitle}</h2>
-                    <Image src={badAppleImg} alt={t.artworks.badAppleTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={badAppleImg} alt={t.artworks.badAppleTitle} width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.badAppleDesc.map((line, index) => (
                             <>
@@ -320,7 +320,7 @@ const miscImagePaths = Object.entries(miscImages)
                 </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.coinTossTitle}</h2>
-                    <Image src={coinTossImg} alt={t.artworks.coinTossTitle} width={800} height={600} format="webp" quality={85} class="artwork-image" />
+                    <Image src={coinTossImg} alt={t.artworks.coinTossTitle} width={800} height={600} widths={[400, 800]} sizes="(max-width: 440px) 90vw, 400px" format="webp" quality={85} class="artwork-image" />
                     <p>
                         {t.artworks.coinTossDesc.map((line, index) => (
                             <>
@@ -345,6 +345,8 @@ const miscImagePaths = Object.entries(miscImages)
                             alt={`Generative Art Sketch ${index + 1}`}
                             width={800}
                             height={600}
+                            widths={[400, 800]}
+                            sizes="(max-width: 600px) 90vw, 330px"
                             format="webp"
                             quality={85}
                             tabindex="0"
