@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import { Image } from 'astro:assets';
+import rollingMarbleImg from '../assets/artworks/rolling-marble-canvas.jpg';
+import shiftingJigsawImg from '../assets/artworks/shifting-jigsaw-matrix.jpg';
+import gridSnakeImg from '../assets/artworks/grid-snake.jpg';
 import goldenRatioImg from '../assets/artworks/golden-ratio-animation.jpg';
 import badAppleImg from '../assets/artworks/bad-apple-console.jpg';
 import coinTossImg from '../assets/artworks/coin-toss.png';
@@ -242,6 +245,49 @@ const miscImagePaths = Object.entries(miscImages)
 
         <main>
             <ul class="artwork-list">
+                <li class="artwork-item">
+                    <h2>{t.artworks.rollingMarbleTitle}</h2>
+                    <Image src={rollingMarbleImg} alt={t.artworks.rollingMarbleTitle} width={800} height={600} fit="cover" format="webp" quality={85} class="artwork-image" />
+                    <p>
+                        {t.artworks.rollingMarbleDesc.map((line, index) => (
+                            <>
+                                <span class="text-block">{line}</span>
+                                {index < t.artworks.rollingMarbleDesc.length - 1 && ' '}
+                            </>
+                        ))}
+                    </p>
+                    <a href="https://github.com/nullhodo/rolling-marble-canvas" target="_blank" rel="noopener noreferrer">{t.artworks.github}</a>
+                </li>
+                <li class="artwork-item">
+                    <h2>{t.artworks.shiftingJigsawTitle}</h2>
+                    <Image src={shiftingJigsawImg} alt={t.artworks.shiftingJigsawTitle} width={800} height={600} fit="cover" format="webp" quality={85} class="artwork-image" />
+                    <p>
+                        {t.artworks.shiftingJigsawDesc.map((line, index) => (
+                            <>
+                                <span class="text-block">{line}</span>
+                                {index < t.artworks.shiftingJigsawDesc.length - 1 && ' '}
+                            </>
+                        ))}
+                    </p>
+                    <a href="https://nullhodo.github.io/shifting-jigsaw-matrix/" target="_blank" rel="noopener noreferrer">{t.artworks.play}</a>
+                    <span> | </span>
+                    <a href="https://github.com/nullhodo/shifting-jigsaw-matrix" target="_blank" rel="noopener noreferrer">{t.artworks.github}</a>
+                </li>
+                <li class="artwork-item">
+                    <h2>{t.artworks.gridSnakeTitle}</h2>
+                    <Image src={gridSnakeImg} alt={t.artworks.gridSnakeTitle} width={800} height={600} fit="cover" format="webp" quality={85} class="artwork-image" />
+                    <p>
+                        {t.artworks.gridSnakeDesc.map((line, index) => (
+                            <>
+                                <span class="text-block">{line}</span>
+                                {index < t.artworks.gridSnakeDesc.length - 1 && ' '}
+                            </>
+                        ))}
+                    </p>
+                    <a href="https://nullhodo.github.io/grid-snake/" target="_blank" rel="noopener noreferrer">{t.artworks.play}</a>
+                    <span> | </span>
+                    <a href="https://github.com/nullhodo/grid-snake" target="_blank" rel="noopener noreferrer">{t.artworks.github}</a>
+                </li>
                 <li class="artwork-item">
                     <h2>{t.artworks.goldenRatioTitle}</h2>
                     <Image src={goldenRatioImg} alt={t.artworks.goldenRatioTitle} width={800} height={600} fit="cover" format="webp" quality={85} class="artwork-image" />

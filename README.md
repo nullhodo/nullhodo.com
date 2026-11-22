@@ -27,7 +27,7 @@ Website: <https://nullhodo.com/>
 A static site built with Astro, consisting of two pages:
 
 -   **Top page**: A short profile and links to social accounts
--   **Artworks page**: Featured works (Golden Ratio Animation, Bad Apple on Console, Coin Toss) and a gallery of other generative sketches with a lightbox viewer
+-   **Artworks page**: Featured works with demo and source links, and a gallery of other generative sketches with a lightbox viewer
 
 Both pages are available in English and Japanese.
 

@@ -27,6 +27,21 @@ export const translations = {
             heading: 'Artworks',
             backToHome: 'Back to Home',
             searchOnX: 'See more on X',
+            rollingMarbleTitle: 'Rolling Marble Canvas',
+            rollingMarbleDesc: [
+                'Tilt a wooden tray to roll marbles and paint with their ink trails.',
+                'Made with p5.js.',
+            ],
+            shiftingJigsawTitle: 'Shifting Jigsaw Matrix',
+            shiftingJigsawDesc: [
+                'A grid of jigsaw puzzle pieces whose borders keep shifting and sliding.',
+                'Made with p5.js.',
+            ],
+            gridSnakeTitle: 'Grid Snake',
+            gridSnakeDesc: [
+                'Snakes that cover a grid, with paths laid out by a random walk.',
+                'Made with p5.js.',
+            ],
             goldenRatioTitle: 'Golden Ratio Animation',
             goldenRatioDesc: [
                 'A looping animation inspired by the golden spiral and golden rectangle, plus the generator that makes it.',
@@ -80,6 +95,21 @@ export const translations = {
             heading: 'つくったもの',
             backToHome: 'ホームに戻る',
             searchOnX: 'Xで全作品を検索',
+            rollingMarbleTitle: 'Rolling Marble Canvas',
+            rollingMarbleDesc: [
+                '木枠のトレイを傾けてビー玉を転がし、インクの軌跡で絵を描くジェネラティブアート。',
+                'p5.jsで制作。',
+            ],
+            shiftingJigsawTitle: 'Shifting Jigsaw Matrix',
+            shiftingJigsawDesc: [
+                '行列状に並んだジグソーパズルの境界線が、シフトとスライドを繰り返すキネティック・ジェネラティブアート。',
+                'p5.jsで制作。',
+            ],
+            gridSnakeTitle: 'Grid Snake',
+            gridSnakeDesc: [
+                'ランダムウォークで経路を決めたヘビが、グリッドを覆いつくすジェネラティブアート。',
+                'p5.jsで制作。',
+            ],
             goldenRatioTitle: 'Golden Ratio Animation',
             goldenRatioDesc: [
                 '黄金螺旋と黄金長方形をモチーフにしたループアニメーション、そしてそのジェネレーター。',
