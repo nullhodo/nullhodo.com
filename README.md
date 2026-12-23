@@ -67,12 +67,21 @@ nullhodo.com/
 │   │
 │   ├── components/
 │   │   ├── LanguageBanner.astro   - Banner suggesting the Japanese version to Japanese-speaking visitors
-│   │   └── LanguageSwitcher.astro - EN / JA toggle in the header
+│   │   ├── LanguageSwitcher.astro - EN / JA toggle in the header
+│   │   ├── SketchGallery.astro    - "Other Sketches" grid and lightbox viewer
+│   │   └── TextLines.astro        - Paragraph with preferred line breaks
+│   │
+│   ├── config/
+│   │   ├── artworkImage.ts        - Thumbnail optimization options
+│   │   └── site.ts                - Site name and social links
 │   │
 │   ├── i18n/
 │   │   └── translations.ts        - All UI text for English and Japanese
 │   │
-│   ├── pages/
+│   ├── layouts/
+│   │   └── BaseLayout.astro       - Shared <head>, header and language UI
+│   │
+│   ├── pages/                     - Routes (each renders a view with its locale)
 │   │   ├── index.astro            - Top page (English)
 │   │   ├── artworks.astro         - Artworks page (English)
 │   │   └── ja/
@@ -81,6 +90,11 @@ nullhodo.com/
 │   │
 │   ├── styles/
 │   │   └── global.css
+│   │
+│   ├── views/
+│   │   ├── HomeView.astro         - Top page content
+│   │   └── ArtworksView.astro     - Artworks page content
+│   │
 │   └── env.d.ts
 │
 ├── astro.config.mjs               - Site URL and i18n routing
@@ -129,11 +143,11 @@ At build time, images are converted to WebP (400px and 800px wide, served via `s
 
 ### 6-2. Featured Works
 
-Featured works are written directly in the pages. To add one:
+Featured works are listed in `src/views/ArtworksView.astro`, which both languages share. To add one:
 
 1. Put the thumbnail image in `src/assets/artworks/`
 2. Add the title and description to both `en` and `ja` in `src/i18n/translations.ts`
-3. Add the entry to both `src/pages/artworks.astro` and `src/pages/ja/artworks.astro`
+3. Add the entry to the `artworks` array in `src/views/ArtworksView.astro`
 
 ## 7. Deployment
 

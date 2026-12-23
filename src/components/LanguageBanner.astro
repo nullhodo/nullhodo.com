@@ -1,60 +1,37 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
 interface Props {
-    targetJaUrl: string;
+    /** Page path without the locale prefix */
+    path: string;
 }
 
-const { targetJaUrl } = Astro.props;
+const { path } = Astro.props;
 ---
 
+{/* Shown on English pages to Japanese-speaking visitors, so the text is always Japanese */}
 <aside id="lang-banner" class="lang-banner" aria-label="Language suggestion" style="display: none;">
     <div class="banner-content">
-        <a href={targetJaUrl} class="banner-link" id="lang-banner-switch">日本語で表示</a>
+        <a href={getRelativeLocaleUrl('ja', path)} class="banner-link" id="lang-banner-switch">日本語で表示</a>
         <button type="button" class="banner-close" id="lang-banner-close" aria-label="閉じる">✕</button>
     </div>
 </aside>
 
 <script>
-    function checkLanguageBanner() {
-        const STORAGE_KEY = 'nullhodo_lang_dismissed';
-        if (localStorage.getItem(STORAGE_KEY)) {
-            return;
-        }
+    const STORAGE_KEY = 'nullhodo_lang_dismissed';
 
-        // Check if user's browser prefers Japanese
-        const userLanguages = navigator.languages || [navigator.language];
-        const prefersJapanese = userLanguages.some(lang => lang.toLowerCase().startsWith('ja'));
+    const banner = document.getElementById('lang-banner');
+    const prefersJapanese = navigator.languages.some((lang) => lang.toLowerCase().startsWith('ja'));
 
-        if (prefersJapanese) {
-            const banner = document.getElementById('lang-banner');
-            if (banner) {
-                banner.style.display = 'block';
-            }
-        }
+    if (banner && prefersJapanese && !localStorage.getItem(STORAGE_KEY)) {
+        const dismiss = () => localStorage.setItem(STORAGE_KEY, 'true');
 
-        const closeBtn = document.getElementById('lang-banner-close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                localStorage.setItem(STORAGE_KEY, 'true');
-                const banner = document.getElementById('lang-banner');
-                if (banner) {
-                    banner.style.display = 'none';
-                }
-            });
-        }
-
-        const switchLink = document.getElementById('lang-banner-switch');
-        if (switchLink) {
-            switchLink.addEventListener('click', () => {
-                localStorage.setItem(STORAGE_KEY, 'true');
-            });
-        }
-    }
-
-    // Run when DOM is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', checkLanguageBanner);
-    } else {
-        checkLanguageBanner();
+        banner.style.display = 'block';
+        document.getElementById('lang-banner-switch')?.addEventListener('click', dismiss);
+        document.getElementById('lang-banner-close')?.addEventListener('click', () => {
+            dismiss();
+            banner.style.display = 'none';
+        });
     }
 </script>
 
@@ -79,10 +56,6 @@ const { targetJaUrl } = Astro.props;
         gap: 0.5rem;
         padding: 0;
         margin: 0;
-    }
-
-    .banner-text {
-        color: var(--text-color);
     }
 
     .banner-content .banner-link {

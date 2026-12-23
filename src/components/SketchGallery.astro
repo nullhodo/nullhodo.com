@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import { ARTWORK_IMAGE_OPTIONS } from '../config/artworkImage';
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+    locale: Locale;
+}
+
+const t = translations[Astro.props.locale].gallery;
+
+const sketchModules = import.meta.glob<{ default: ImageMetadata }>(
+    '../assets/artworks/genart-misc-*.{png,jpg,jpeg}',
+    { eager: true }
+);
+
+// Sort by the number in the filename (2 comes before 10)
+const sketches = Object.entries(sketchModules)
+    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+    .map(([, module]) => module.default);
+---
+
+<ul class="misc-grid">
+    {
+        sketches.map((sketch, index) => (
+            <li class="misc-item">
+                <Image
+                    src={sketch}
+                    alt={`Generative Art Sketch ${index + 1}`}
+                    {...ARTWORK_IMAGE_OPTIONS}
+                    sizes="(max-width: 600px) 90vw, 330px"
+                    tabindex="0"
+                />
+            </li>
+        ))
+    }
+</ul>
+
+<dialog id="image-modal" class="modal">
+    <div class="modal-content">
+        <button id="prev-modal" class="nav-button prev-button" aria-label={t.previousImage}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img id="modal-img" src="" alt={t.zoomedImage} />
+        <button id="next-modal" class="nav-button next-button" aria-label={t.nextImage}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</dialog>
+
+<script>
+    const modal = document.getElementById('image-modal') as HTMLDialogElement;
+    const modalImg = document.getElementById('modal-img') as HTMLImageElement;
+    const images = document.querySelectorAll<HTMLImageElement>('.misc-item img');
+    let currentIndex = 0;
+
+    const showImage = (index: number) => {
+        currentIndex = (index + images.length) % images.length;
+        modalImg.src = images[currentIndex].src;
+        modalImg.alt = images[currentIndex].alt;
+    };
+    const showPrev = () => showImage(currentIndex - 1);
+    const showNext = () => showImage(currentIndex + 1);
+
+    const openModal = (index: number) => {
+        // showModal() can scroll the page when it moves the focus
+        const { scrollX, scrollY } = window;
+        showImage(index);
+        modal.showModal();
+        window.scrollTo(scrollX, scrollY);
+    };
+
+    images.forEach((img, index) => {
+        img.addEventListener('click', () => openModal(index));
+        img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Keep Enter from also pressing the button focused by showModal()
+                openModal(index);
+            }
+        });
+    });
+
+    document.getElementById('prev-modal')?.addEventListener('click', showPrev);
+    document.getElementById('next-modal')?.addEventListener('click', showNext);
+
+    // The dialog itself is the click target only when the backdrop is clicked
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!modal.open) return;
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+    });
+</script>
+
+<style>
+    .misc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+        padding: 0;
+        list-style: none;
+        margin-top: 1rem;
+        margin-bottom: 3rem;
+    }
+    .misc-item img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid var(--border-color);
+        display: block;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+    }
+    .misc-item img:hover {
+        box-shadow: 0 0 0 2px #444;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .misc-item img {
+            transition: none;
+        }
+        .misc-item img:hover {
+            transform: none;
+        }
+        .nav-button {
+            transition: none;
+        }
+        .nav-button:hover {
+            transform: translateY(-50%) scale(1);
+        }
+    }
+    .modal {
+        border: none;
+        padding: 0;
+        background: transparent;
+        max-width: 90vw;
+        max-height: 90vh;
+        outline: none;
+        overflow: visible;
+    }
+    .modal-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modal::backdrop {
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(4px);
+    }
+    .modal img {
+        max-width: 100%;
+        max-height: 90vh;
+        display: block;
+        margin: 0 auto;
+        border-radius: 4px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+    }
+    .nav-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, transform 0.2s;
+        z-index: 10;
+        user-select: none;
+        padding: 0;
+    }
+    .nav-button svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+    }
+    .nav-button:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: translateY(-50%) scale(1.1);
+    }
+    .prev-button {
+        left: -70px;
+    }
+    .next-button {
+        right: -70px;
+    }
+
+    @media (max-width: 768px) {
+        .prev-button {
+            left: 10px;
+        }
+        .next-button {
+            right: 10px;
+        }
+        .nav-button {
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+        }
+        .nav-button svg {
+            width: 20px;
+            height: 20px;
+        }
+        .nav-button:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-50%) scale(1);
+        }
+    }
+</style>

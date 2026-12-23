@@ -1,39 +1,30 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { LOCALES, type Locale } from '../i18n/translations';
+
 interface Props {
-    currentLocale: 'en' | 'ja';
-    currentPath: string;
+    locale: Locale;
+    /** Page path without the locale prefix */
+    path: string;
 }
 
-const { currentLocale, currentPath } = Astro.props;
-
-// Calculate target URL for the other language
-const targetUrl =
-    currentLocale === 'en'
-        ? currentPath === '/'
-            ? '/ja/'
-            : `/ja${currentPath.replace(/\/$/, '')}/`
-        : currentPath.replace(/^\/ja(?=\/|$)/, '') || '/';
+const { locale, path } = Astro.props;
 ---
 
 <div class="lang-switcher">
     {
-        currentLocale === 'en' ? (
+        LOCALES.map((l, index) => (
             <>
-                <span class="active">EN</span>
-                <span class="divider">/</span>
-                <a href={targetUrl} class="link" hreflang="ja">
-                    JA
-                </a>
+                {index > 0 && <span class="divider">/</span>}
+                {l === locale ? (
+                    <span class="active">{l.toUpperCase()}</span>
+                ) : (
+                    <a href={getRelativeLocaleUrl(l, path)} class="link" hreflang={l}>
+                        {l.toUpperCase()}
+                    </a>
+                )}
             </>
-        ) : (
-            <>
-                <a href={targetUrl} class="link" hreflang="en">
-                    EN
-                </a>
-                <span class="divider">/</span>
-                <span class="active">JA</span>
-            </>
-        )
+        ))
     }
 </div>
 

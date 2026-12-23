@@ -1,11 +1,9 @@
-export type Locale = 'en' | 'ja';
+export const LOCALES = ['en', 'ja'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
 
 export const translations = {
     en: {
-        meta: {
-            lang: 'en',
-            ogLocale: 'en_US',
-        },
         home: {
             title: 'nullhodo',
             description: "nullhodo's portfolio.",
@@ -26,54 +24,64 @@ export const translations = {
             description: "nullhodo's artworks and generative sketches.",
             heading: 'Artworks',
             backToHome: 'Back to Home',
-            searchOnX: 'See more on X',
-            rollingMarbleTitle: 'Rolling Marble Canvas',
-            rollingMarbleDesc: [
-                'Tilt a wooden tray to roll marbles and paint with their ink trails.',
-                'Made with p5.js.',
-            ],
-            shiftingJigsawTitle: 'Shifting Jigsaw Matrix',
-            shiftingJigsawDesc: [
-                'A grid of jigsaw puzzle pieces whose borders keep shifting and sliding.',
-                'Made with p5.js.',
-            ],
-            gridSnakeTitle: 'Grid Snake',
-            gridSnakeDesc: [
-                'Snakes that cover a grid, with paths laid out by a random walk.',
-                'Made with p5.js.',
-            ],
-            goldenRatioTitle: 'Golden Ratio Animation',
-            goldenRatioDesc: [
-                'A looping animation inspired by the golden spiral and golden rectangle, plus the generator that makes it.',
-                'Made with p5.js.',
-            ],
-            badAppleTitle: 'Bad Apple on Console',
-            badAppleDesc: [
-                'A Bad Apple!! animation that plays',
-                'in the browser console.',
-            ],
-            coinTossTitle: 'Coin Toss',
-            coinTossDesc: [
-                'A coin toss simulation.',
-                'Made with Three.js.',
-            ],
+            rollingMarble: {
+                title: 'Rolling Marble Canvas',
+                desc: [
+                    'Tilt a wooden tray to roll marbles and paint with their ink trails.',
+                    'Made with p5.js.',
+                ],
+            },
+            shiftingJigsaw: {
+                title: 'Shifting Jigsaw Matrix',
+                desc: [
+                    'A grid of jigsaw puzzle pieces whose borders keep shifting and sliding.',
+                    'Made with p5.js.',
+                ],
+            },
+            gridSnake: {
+                title: 'Grid Snake',
+                desc: [
+                    'Snakes that cover a grid, with paths laid out by a random walk.',
+                    'Made with p5.js.',
+                ],
+            },
+            goldenRatio: {
+                title: 'Golden Ratio Animation',
+                desc: [
+                    'A looping animation inspired by the golden spiral and golden rectangle, plus the generator that makes it.',
+                    'Made with p5.js.',
+                ],
+            },
+            badApple: {
+                title: 'Bad Apple on Console',
+                desc: [
+                    'A Bad Apple!! animation that plays',
+                    'in the browser console.',
+                ],
+            },
+            coinToss: {
+                title: 'Coin Toss',
+                desc: [
+                    'A coin toss simulation.',
+                    'Made with Three.js.',
+                ],
+            },
             otherSketchesHeading: 'Other Sketches',
             otherSketchesDesc: 'All of these were made with code!',
             play: 'Play',
             github: 'GitHub',
             youtube: 'Watch on YouTube',
         },
-        banner: {
-            message: '日本語版もあります',
-            button: '日本語で表示',
-            dismiss: '閉じる',
+        gallery: {
+            previousImage: 'Previous image',
+            nextImage: 'Next image',
+            zoomedImage: 'Zoomed Sketch',
+        },
+        ogp: {
+            imageAlt: 'The word なるほど written vertically beside the name nullhodo',
         },
     },
     ja: {
-        meta: {
-            lang: 'ja',
-            ogLocale: 'ja_JP',
-        },
         home: {
             title: 'nullhodo (なるほど)',
             description: 'nullhodo (なるほど) のポートフォリオWebサイト。',
@@ -94,47 +102,61 @@ export const translations = {
             description: 'nullhodo (なるほど) の作品およびジェネラティブアートのスケッチ一覧。',
             heading: 'つくったもの',
             backToHome: 'ホームに戻る',
-            searchOnX: 'Xで全作品を検索',
-            rollingMarbleTitle: 'Rolling Marble Canvas',
-            rollingMarbleDesc: [
-                '木枠のトレイを傾けてビー玉を転がし、インクの軌跡で絵を描くジェネラティブアート。',
-                'p5.jsで制作。',
-            ],
-            shiftingJigsawTitle: 'Shifting Jigsaw Matrix',
-            shiftingJigsawDesc: [
-                '行列状に並んだジグソーパズルの境界線が、シフトとスライドを繰り返すキネティック・ジェネラティブアート。',
-                'p5.jsで制作。',
-            ],
-            gridSnakeTitle: 'Grid Snake',
-            gridSnakeDesc: [
-                'ランダムウォークで経路を決めたヘビが、グリッドを覆いつくすジェネラティブアート。',
-                'p5.jsで制作。',
-            ],
-            goldenRatioTitle: 'Golden Ratio Animation',
-            goldenRatioDesc: [
-                '黄金螺旋と黄金長方形をモチーフにしたループアニメーション、そしてそのジェネレーター。',
-                'p5.jsで制作。',
-            ],
-            badAppleTitle: 'Bad Apple on Console',
-            badAppleDesc: [
-                'ブラウザの開発者コンソール上で動く',
-                'Bad Apple!! アニメーション。',
-            ],
-            coinTossTitle: 'Coin Toss',
-            coinTossDesc: [
-                'コイントスの3Dシミュレーション。',
-                'Three.jsで制作。',
-            ],
+            rollingMarble: {
+                title: 'Rolling Marble Canvas',
+                desc: [
+                    '木枠のトレイを傾けてビー玉を転がし、インクの軌跡で絵を描くジェネラティブアート。',
+                    'p5.jsで制作。',
+                ],
+            },
+            shiftingJigsaw: {
+                title: 'Shifting Jigsaw Matrix',
+                desc: [
+                    '行列状に並んだジグソーパズルの境界線が、シフトとスライドを繰り返すキネティック・ジェネラティブアート。',
+                    'p5.jsで制作。',
+                ],
+            },
+            gridSnake: {
+                title: 'Grid Snake',
+                desc: [
+                    'ランダムウォークで経路を決めたヘビが、グリッドを覆いつくすジェネラティブアート。',
+                    'p5.jsで制作。',
+                ],
+            },
+            goldenRatio: {
+                title: 'Golden Ratio Animation',
+                desc: [
+                    '黄金螺旋と黄金長方形をモチーフにしたループアニメーション、そしてそのジェネレーター。',
+                    'p5.jsで制作。',
+                ],
+            },
+            badApple: {
+                title: 'Bad Apple on Console',
+                desc: [
+                    'ブラウザの開発者コンソール上で動く',
+                    'Bad Apple!! アニメーション。',
+                ],
+            },
+            coinToss: {
+                title: 'Coin Toss',
+                desc: [
+                    'コイントスの3Dシミュレーション。',
+                    'Three.jsで制作。',
+                ],
+            },
             otherSketchesHeading: 'その他',
             otherSketchesDesc: 'すべてプログラムで作ったものです。',
             play: 'あそぶ',
             github: 'GitHub',
             youtube: 'YouTubeで見る',
         },
-        banner: {
-            message: '日本語版もあります',
-            button: '日本語で表示',
-            dismiss: '閉じる',
+        gallery: {
+            previousImage: '前の画像',
+            nextImage: '次の画像',
+            zoomedImage: '拡大スケッチ',
+        },
+        ogp: {
+            imageAlt: '縦書きの「なるほど」と横書きの nullhodo',
         },
     },
 } as const;
