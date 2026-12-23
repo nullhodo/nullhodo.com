@@ -2,10 +2,6 @@ export type Locale = 'en' | 'ja';
 
 export const translations = {
     en: {
-        meta: {
-            lang: 'en',
-            ogLocale: 'en_US',
-        },
         home: {
             title: 'nullhodo',
             description: "nullhodo's portfolio.",
@@ -26,7 +22,6 @@ export const translations = {
             description: "nullhodo's artworks and generative sketches.",
             heading: 'Artworks',
             backToHome: 'Back to Home',
-            searchOnX: 'See more on X',
             rollingMarbleTitle: 'Rolling Marble Canvas',
             rollingMarbleDesc: [
                 'Tilt a wooden tray to roll marbles and paint with their ink trails.',
@@ -63,17 +58,8 @@ export const translations = {
             github: 'GitHub',
             youtube: 'Watch on YouTube',
         },
-        banner: {
-            message: '日本語版もあります',
-            button: '日本語で表示',
-            dismiss: '閉じる',
-        },
     },
     ja: {
-        meta: {
-            lang: 'ja',
-            ogLocale: 'ja_JP',
-        },
         home: {
             title: 'nullhodo (なるほど)',
             description: 'nullhodo (なるほど) のポートフォリオWebサイト。',
@@ -94,7 +80,6 @@ export const translations = {
             description: 'nullhodo (なるほど) の作品およびジェネラティブアートのスケッチ一覧。',
             heading: 'つくったもの',
             backToHome: 'ホームに戻る',
-            searchOnX: 'Xで全作品を検索',
             rollingMarbleTitle: 'Rolling Marble Canvas',
             rollingMarbleDesc: [
                 '木枠のトレイを傾けてビー玉を転がし、インクの軌跡で絵を描くジェネラティブアート。',
@@ -130,11 +115,6 @@ export const translations = {
             play: 'あそぶ',
             github: 'GitHub',
             youtube: 'YouTubeで見る',
-        },
-        banner: {
-            message: '日本語版もあります',
-            button: '日本語で表示',
-            dismiss: '閉じる',
         },
     },
 } as const;
