@@ -1,0 +1,18 @@
+---
+interface Props {
+    lines: readonly string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<p>
+    {
+        lines.map((line, index) => (
+            <>
+                {index > 0 && ' '}
+                <span class="text-block">{line}</span>
+            </>
+        ))
+    }
+</p>

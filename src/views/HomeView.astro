@@ -1,0 +1,99 @@
+---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import TextLines from '../components/TextLines.astro';
+import { SITE_NAME, SOCIAL_LINKS } from '../config/site';
+import { translations, type Locale } from '../i18n/translations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].home;
+
+const jsonLd = {
+    '@type': 'Person',
+    name: SITE_NAME,
+    url: getAbsoluteLocaleUrl(locale, '/'),
+    sameAs: SOCIAL_LINKS.map(({ url }) => url),
+    jobTitle: 'Developer / Creator',
+    knowsAbout: ['Generative Art', 'Creative Coding', 'p5.js', 'Three.js', 'Web Development'],
+};
+---
+
+<BaseLayout
+    locale={locale}
+    path="/"
+    title={t.title}
+    description={t.description}
+    heading={t.heading}
+    jsonLd={jsonLd}
+>
+    <h2>{t.aboutMeHeading}</h2>
+    <TextLines lines={t.aboutMeLines} />
+    <p>
+        <a href="https://interest.nullhodo.com/" target="_blank" rel="noopener noreferrer">{t.interestNetwork}</a>
+    </p>
+    <h2>{t.artworksHeading}</h2>
+    <p>
+        <a href={getRelativeLocaleUrl(locale, '/artworks/')}>{t.viewGallery}</a>
+    </p>
+    <h2>{t.socialsHeading}</h2>
+    <ul class="social-links">
+        {
+            SOCIAL_LINKS.map(({ name, url, iconPath }) => (
+                <li>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d={iconPath} />
+                        </svg>
+                        <span>{name}</span>
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+</BaseLayout>
+
+<style>
+    .social-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .social-links li {
+        line-height: 2;
+    }
+
+    .social-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--link-color);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+        color: var(--link-hover-color);
+    }
+
+    .social-links a:hover span {
+        text-decoration: underline;
+    }
+
+    .social-icon {
+        width: 1.15em;
+        height: 1.15em;
+        color: var(--text-color);
+        fill: currentColor;
+        flex-shrink: 0;
+        transition: color 0.2s;
+    }
+
+    .social-links a:hover .social-icon {
+        color: var(--link-hover-color);
+    }
+</style>

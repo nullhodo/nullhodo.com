@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import badAppleImg from '../assets/artworks/bad-apple-console.jpg';
+import coinTossImg from '../assets/artworks/coin-toss.png';
+import goldenRatioImg from '../assets/artworks/golden-ratio-animation.jpg';
+import gridSnakeImg from '../assets/artworks/grid-snake.jpg';
+import rollingMarbleImg from '../assets/artworks/rolling-marble-canvas.jpg';
+import shiftingJigsawImg from '../assets/artworks/shifting-jigsaw-matrix.jpg';
+import SketchGallery from '../components/SketchGallery.astro';
+import TextLines from '../components/TextLines.astro';
+import { ARTWORK_IMAGE_OPTIONS } from '../config/artworkImage';
+import { SITE_NAME } from '../config/site';
+import { translations, type Locale } from '../i18n/translations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].artworks;
+
+const PATH = '/artworks/';
+const homePath = getRelativeLocaleUrl(locale, '/');
+
+const artworks = [
+    {
+        ...t.rollingMarble,
+        image: rollingMarbleImg,
+        githubUrl: 'https://github.com/nullhodo/rolling-marble-canvas',
+    },
+    {
+        ...t.shiftingJigsaw,
+        image: shiftingJigsawImg,
+        link: { label: t.play, url: 'https://nullhodo.github.io/shifting-jigsaw-matrix/' },
+        githubUrl: 'https://github.com/nullhodo/shifting-jigsaw-matrix',
+    },
+    {
+        ...t.gridSnake,
+        image: gridSnakeImg,
+        link: { label: t.play, url: 'https://nullhodo.github.io/grid-snake/' },
+        githubUrl: 'https://github.com/nullhodo/grid-snake',
+    },
+    {
+        ...t.goldenRatio,
+        image: goldenRatioImg,
+        link: { label: t.play, url: 'https://nullhodo.github.io/golden-ratio-animation/' },
+        githubUrl: 'https://github.com/nullhodo/golden-ratio-animation',
+    },
+    {
+        ...t.badApple,
+        image: badAppleImg,
+        link: { label: t.youtube, url: 'https://www.youtube.com/watch?v=rGLftsGAEf0' },
+        githubUrl: 'https://github.com/nullhodo/bad-apple-console',
+    },
+    {
+        ...t.coinToss,
+        image: coinTossImg,
+        link: { label: t.play, url: 'https://nullhodo.github.io/coin-toss/' },
+        githubUrl: 'https://github.com/nullhodo/coin-toss',
+    },
+];
+
+const jsonLd = {
+    '@type': 'CollectionPage',
+    name: t.title,
+    url: getAbsoluteLocaleUrl(locale, PATH),
+    description: t.description,
+    author: {
+        '@type': 'Person',
+        name: SITE_NAME,
+        url: getAbsoluteLocaleUrl(locale, '/'),
+    },
+};
+---
+
+<BaseLayout
+    locale={locale}
+    path={PATH}
+    title={t.title}
+    description={t.description}
+    heading={t.heading}
+    jsonLd={jsonLd}
+>
+    <nav slot="navigation" class="navigation">
+        <a href={homePath}>{t.backToHome}</a>
+    </nav>
+
+    <ul class="artwork-list">
+        {
+            artworks.map(({ title, desc, image, link, githubUrl }, index) => (
+                <li class="artwork-item">
+                    <h2>{title}</h2>
+                    {/* Only the first image is visible on load */}
+                    <Image
+                        src={image}
+                        alt={title}
+                        {...ARTWORK_IMAGE_OPTIONS}
+                        sizes="(max-width: 440px) 90vw, 400px"
+                        {...(index === 0 && { loading: 'eager', fetchpriority: 'high' })}
+                        class="artwork-image"
+                    />
+                    <TextLines lines={desc} />
+                    {link && (
+                        <>
+                            <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                            <span> | </span>
+                        </>
+                    )}
+                    <a href={githubUrl} target="_blank" rel="noopener noreferrer">{t.github}</a>
+                </li>
+            ))
+        }
+    </ul>
+
+    <h2>{t.otherSketchesHeading}</h2>
+    <p>{t.otherSketchesDesc}</p>
+    <SketchGallery locale={locale} />
+
+    <footer slot="after-main" class="footer">
+        <a href={homePath}>{t.backToHome}</a>
+    </footer>
+</BaseLayout>
+
+<style>
+    .artwork-list {
+        list-style: none;
+        padding: 0;
+    }
+    .artwork-item {
+        margin-bottom: 3rem;
+        line-height: 2;
+    }
+    .artwork-image {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid var(--border-color);
+    }
+    .navigation {
+        margin-bottom: 2rem;
+    }
+    .footer {
+        margin-top: 3rem;
+        margin-bottom: 5rem;
+    }
+</style>
